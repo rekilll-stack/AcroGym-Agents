@@ -10,7 +10,7 @@ const STATE = path.join(ROOT, 'data', 'skills-scout.json');
 const STAGING = '/home/admin/.claude/skills-staging';
 const INSTALLED = ['/home/admin/.claude/skills', path.join(ROOT, '.claude', 'skills'), '/home/admin/acrogym-site/.claude/skills'];
 const SANDBOX = '/tmp/claude-1000/skills-scout';
-const CLI = process.env.CLAUDE_CLI || '/home/admin/.npm-global/bin/claude';
+const CLI = process.env.CLAUDE_CLI || '/home/admin/bin/claude-fb'; /* 25.11 запасной мозг: без квоты Claude идёт к ChatGPT (memory infra #2914) */
 const args = process.argv.slice(2); const DRY = args.includes('--dry'); const ALL = args.includes('--all'); const RESCAN = args.includes('--rescan');
 const LIMIT = ALL ? Infinity : +(args[args.indexOf('--limit') + 1] || 8); /* --all: разобрать ВСЮ выдачу, а не топ-8 за прогон (владелец 06.09) */
 const MAXSK = ALL ? 12 : 5; /* в полном проходе смотрим больше навыков на репо */
@@ -82,7 +82,7 @@ function audit(fullName, branch) {
 function relevance(repo, sk) {
   const prompt = `Ты оцениваешь чужой навык (skill) для Claude Code на пользу для КОНКРЕТНОЙ команды.\nКОМАНДА: ${PROFILE}\n\nРЕПО: ${repo.full_name} (★${repo.stargazers_count}, обновлён ${repo.pushed_at}). ОПИСАНИЕ РЕПО: ${String(repo.description || '').slice(0, 300)}\nНАВЫК: ${sk.name} — ${sk.desc}\nФАЙЛОВ: ${sk.files}, скриптов: ${sk.scripts}, флаги аудита: ${sk.flags.join(', ') || 'нет'}\nНАЧАЛО SKILL.md:\n${sk.head}\n\nОтветь ТОЛЬКО строгим JSON: {"score":0-10,"why":"<одна фраза по-русски, зачем нам>","use":"<где именно применим у нас или 'нигде'>","dup":"<дублирует ли что-то, что у нас уже есть: web-design-guidelines, design-taste-frontend, animate, predict-before-act; или 'нет'>"}. Балл 8+ только если навык закрывает реальную нашу боль и не дублирует установленное.`;
   const env = { ...process.env }; delete env.ANTHROPIC_API_KEY; delete env.ANTHROPIC_AUTH_TOKEN;
-  try { const out = execFileSync(CLI, ['-p', prompt, '--model', 'sonnet', '--output-format', 'json'], { env, timeout: 120000 }).toString();
+  try { const out = execFileSync(CLI, ['-p', prompt, '--model', 'opus', '--output-format', 'json'], { env, timeout: 120000 }).toString();
     const res = String(JSON.parse(out).result || ''); const m = res.match(/\{[\s\S]*\}/); const j = JSON.parse(m[0]); return { score: +j.score || 0, why: String(j.why || '').slice(0, 200), use: String(j.use || '').slice(0, 160), dup: String(j.dup || '').slice(0, 120) }; }
   catch (e) { /* 06.09: лимит подписки валил ВСЕ оценки, а репо помечались проверенными — теперь это отдельный признак */
     const err = String((e.stderr && e.stderr.toString()) || e.message || '').replace(/\s+/g, ' ').slice(0, 160);
