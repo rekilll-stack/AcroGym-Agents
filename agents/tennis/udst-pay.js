@@ -50,6 +50,17 @@ async function controls(p) {
   return out;
 }
 
+/* 21.12 владелец: «Сразу нажимай на кнопку отправить OTP, зачем ждать». Экран QNB: «…confirm the payment with One-Time-Password (OTP) please click HERE» —
+   ссылка «HERE» сразу шлёт SMS-код (раньше ждали кнопку «Show OTP code», она появляется через 5 мин 10 с).
+   Каждую кнопку жмём один раз (clicked); пока нет поля для кода — ищем следующую, так что «Show OTP code» остаётся запасным путём. */
+const SWITCH = /\b(otp|sms)\b|one[ -]?time|text message|alternative|other (method|way|option)|another (method|way|option)|send (me )?(a |the )?code|code instead/i;
+async function pickSwitch(cs, clicked) {
+  if (cs.some((c) => c.tag === 'INPUT' && /^(text|tel|number|password)$/.test(c.type))) return null;
+  const ok = (c) => c.tag !== 'INPUT' && !clicked.has(c.text) && !/cancel|card/i.test(c.text);
+  for (const c of cs) if (ok(c) && /^\s*(click\s+)?here\s*$/i.test(c.text) && /one[ -]?time|\bOTP\b/i.test(await c.f.innerText('body').catch(() => ''))) return c;
+  return cs.find((c) => ok(c) && SWITCH.test(c.text)) || null;
+}
+
 /* 20.12 19:21: сайт UDST один раз отдал страницу брони без самого блока (оплаченная R20783669 → «не теннис или цена»); 4 загрузки подряд после этого были нормальные.
    Ждём блок брони до 15 с, не появился — открываем ещё раз. Возвращаем текст страницы (может остаться без блока — решает вызывающий) */
 const BLOCK = /Resource:|timed out|no longer valid/i;
@@ -103,16 +114,16 @@ async function pay(res, dry) {
     const since = Date.now(); pressed = true;
     await p.click('#pay-button');
     log(res, 'Pay нажата, жду 3DS');
-    let asked = false, typed = false, n = 0;
+    let asked = false, typed = false, n = 0; const clicked = new Set();
     for (const end = Date.now() + 8 * 60e3; Date.now() < end; await sleep(3000)) { /* 20.12: было 6 мин — банк даёт «Show OTP code» только через 5 мин 10 с, код вводили на 5:26–5:34; SMS с задержкой в полминуты уже не успевала */
       const u = p.url();
       if (/\.udst\.edu\.qa\//i.test(u)) break; /* вернулись на UDST — банк закончил */
       if (/declined|unsuccessful|not authori[sz]ed|payment failed|transaction failed/i.test(await p.innerText('body').catch(() => ''))) { await shot(p, 'declined'); break; }
       if (n++ % 5 === 0) await shot(p, '3ds-' + n);
       const cs = await controls(p);
-      if (!asked) { /* 1-й экран QNB: «подтвердите в приложении» → ищем переход на SMS-код */
-        const sw = cs.find((c) => c.tag !== 'INPUT' && /\b(otp|sms)\b|one[ -]?time|text message|alternative|other (method|way|option)|another (method|way|option)|send (me )?(a |the )?code|code instead/i.test(c.text) && !/cancel|card/i.test(c.text));
-        if (sw) { log(res, '3DS: жму «' + sw.text + '»'); await sw.el().click().catch((e) => log('клик не прошёл', e.message)); asked = true; continue; }
+      if (!typed) { /* экран QNB «подтвердите в приложении» → переход на SMS-код (HERE сразу, «Show OTP code» — запасной) */
+        const sw = await pickSwitch(cs, clicked);
+        if (sw) { log(res, '3DS: жму «' + sw.text + '»'); clicked.add(sw.text); await sw.el().click().catch((e) => log('клик не прошёл', e.message)); asked = true; continue; }
       }
       const box = cs.find((c) => c.tag === 'INPUT' && /^(text|tel|number|password)$/.test(c.type));
       const code = box && !typed && otp(since);
@@ -144,4 +155,4 @@ if (require.main === module) {
   if (!res) { console.error('usage: udst-pay.js <reservation_id> [--dry]'); process.exit(2); }
   pay(res, a.includes('--dry')).then((r) => { log('R' + res, JSON.stringify(r)); process.exit(r.ok ? 0 : 1); }, (e) => { log('R' + res, 'ошибка', String(e.message).split('\n')[0]); process.exit(1); }); /* 20.12: только первая строка — в «Call log» ошибки Playwright может оказаться набранное в поле значение */
 }
-module.exports = { pay, otpFrom };
+module.exports = { pay, otpFrom, pickSwitch, controls };
