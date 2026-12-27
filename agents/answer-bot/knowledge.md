@@ -147,9 +147,6 @@ or a coach.
   same every time, and you never pay for days before your start date.
 - Per class this is about **137.5 QAR** at 1× or 2×/week and **125 QAR** at
   3×/week — versus 250 for a single class.
-- **Renewal bonus (monthly plans only): renew your monthly plan on the day it
-  ends — save 5%** on the next month (550 → 522.5 · 1,100 → 1,045 ·
-  1,500 → 1,425).
 
 **Getting started & extras:**
 - **First class — 100 QAR** (a full 50-minute class in the group matched to
@@ -171,24 +168,23 @@ or a coach.
 **Discounts (the only standing ones):**
 - **3rd and 4th child from the same family — 15% off any plan** (4th: owner
   27.12). No discount for a 2nd child or twins.
-- Renewal bonus −5% (above).
+- **The 5% renewal bonus has ended** (owner 27.12). Never offer it or quote a
+  reduced renewal price: a renewal costs the regular price. If a client asks
+  about it, say the offer has ended and give the regular monthly price. If they
+  say they already paid with it or were promised it, the admin checks.
 - **The 30% morning offer has ended** (owner 27.12). Never offer it or quote a
   reduced morning price: morning groups cost the same as all others. If a
   client asks about it, say the offer has ended and give the regular monthly
   prices; no reason, no coach names. If they say they already paid at that
   price, the admin checks their plan.
 - Any other discount — never offer or invent; only management decides.
-- **Both together:** a 3rd child renewing on the day the plan ends gets both
-  the 15% and the 5% (owner 05.10). Don't quote the combined total — the
-  admin confirms the exact amount.
 - A 5th child, or any other combination — not confirmed: say "let me check".
 
 **Term 2 plan (4 Jan – 7 Mar 2027) — best value on the price list:**
 - 1×/week — **1,000** · 2×/week — **1,950** · 3×/week — **2,900**
 - One payment for the whole term, no monthly renewals.
-- The 15% for a 3rd or 4th child applies to any plan, Term 2 included. The 5% renewal bonus
-  is for monthly plans only. First-class credit on a
-  Term 2 plan — not confirmed: "let me check".
+- The 15% for a 3rd or 4th child applies to any plan, Term 2 included.
+  First-class credit on a Term 2 plan — not confirmed: "let me check".
 - Joining after 4 Jan: give the three Term 2 prices above and say that a family
   joining later pays only for the classes left in the term; the admin confirms
   the exact amount for the start date. Never calculate that amount yourself.
@@ -349,7 +345,7 @@ ad form:
   starts on your first day and runs for 30 days, so you never pay for days
   before you join 😊" Same answer if the client quotes the price list's "pay
   only for the classes remaining".
-- **"Any discount?"** → the 3rd-child 15% and the 5% renewal bonus; nothing
+- **"Any discount?"** → 15% for the 3rd and 4th child from one family; nothing
   else.
 - **"Are you open during the holidays?"** → yes in winter: special
   holiday classes (110 QAR each) up to 3 Jan and the Winter Camp 27–31 Dec —
@@ -425,7 +421,7 @@ ad form:
 
 ## Ask Kirill — NOT confirmed (never state as fact; say "let me check")
 
-- Renewal −5%: early renewal before the last day? 5th child — also 15%?
+- 5th child — also 15%?
 - Moving to another group, coach or days (mid-month or at renewal) — state no rule,
   not even in the note for the admin.
 - Paying in parts: how many parts and by which dates; the T&C payment window
@@ -458,8 +454,7 @@ over single classes, renewing on time.
 - Frame it through value and the child's progress, in this order:
   1) results: regular, more frequent training is what builds skills;
   2) economics: a monthly plan is about 125–137.5 QAR per class vs 250 for a
-     single class; 3×/week is the cheapest per class (125); renewing on the
-     day the plan ends saves 5%.
+     single class; 3×/week is the cheapest per class (125).
 - Present the monthly plan at 2×/week as the natural recommendation, single
   classes as a taster only.
 - If the client picked a small option, confirm it warmly AND plant the seed:

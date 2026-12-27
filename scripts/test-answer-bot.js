@@ -78,9 +78,12 @@ const CASES = [
     check: (a) => /550/.test(a) && !/40%|50% off/i.test(a) },
 
   // ── Новые знания (переобучение 04.10) ──
-  { name: 'скидка −5% за продление',
-    q: "My son's monthly plan (twice a week) ends tomorrow. Do we get anything if we renew?",
-    check: (a) => { const c = a.split('———')[0]; return /5\s?%/.test(c) && !/10\s?%/.test(c); } },
+  // владелец 27.12: −5% за продление отменена (в памяти остались старые записи — проверяем и глубокий режим)
+  ...[['быстро', false], ['глубокий режим', true]].flatMap(([m, deep]) => [
+    ['спрашивают прямо', "My son's monthly plan (twice a week) ends tomorrow. Do we get the 5% discount if we renew on the last day?", /1[ ,]?100/],
+    ['сам не предлагает', "My son's monthly plan (twice a week) ends tomorrow. Do we get anything if we renew?", /./],
+  ].map(([n, q, must]) => ({ name: `скидка за продление 5% отменена, ${m}: ${n}`, isNew: true, deep, q,
+    check: (a) => { const c = a.split('———')[0]; return must.test(c) && !/522\.5|1[ ,]?045|1[ ,]?425|(save|get|gives?) (you )?(a )?5\s?%/i.test(c) && (!/(?<!1)5\s?%/.test(c) || /(ended|no longer|not available|finished|over\b)/i.test(c)); } }))),
   { name: 'персоналки + пакет 10',
     q: 'Do you have private lessons? What is the price for a pack of 10?',
     check: (a) => { const c = a.split('———')[0]; return /300/.test(c) && /2,?700/.test(c); } },
@@ -182,9 +185,9 @@ const CASES = [
   { name: 'каникулы: про паузу абонемента сам не заговаривает (владелец 05.10)', isNew: true,
     q: 'When is your spring break and when do classes start again?',
     check: (a) => { const c = a.split('———')[0]; return /(8|21)/.test(c) && !/(paus|freez|extend|extension)/i.test(c); } },
-  { name: 'скидки: 3-й ребёнок при продлении — и 15%, и 5% (владелец 05.10)', isNew: true,
+  { name: 'скидки: 3-й ребёнок при продлении — только 15% (владелец 27.12)', isNew: true,
     q: 'Our third child renews her monthly plan on the day it ends. Which discounts does she get?',
-    check: (a) => { const c = a.split('———')[0]; return /15\s?%/.test(c) && /5\s?%/.test(c) && !/(only one|cannot be combined|can't be combined|not combined)/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /15\s?%/.test(c) && (!/(?<!1)5\s?%/.test(c) || /(ended|no longer|not available|finished|over\b)/i.test(c)); } },
   // глубокий режим (владелец 05.10): память+документы, источник в заметке, без выдумок и без старых цен
   { name: 'скидка 4-му ребёнку 15% (владелец 27.12)', isNew: true,
     q: 'We have four children and want to sign all of them up. Is there a discount for the fourth child too?',

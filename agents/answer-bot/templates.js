@@ -17,7 +17,6 @@ const TEMPLATES = {
       '   1×/week — 1,000\n' +
       '   2×/week — 1,950\n' +
       '   3×/week — 2,900\n\n' +
-      '✨ Renewal bonus: renew your monthly plan on the day it ends — save 5% on the next month\n\n' +
       '🤸 Getting started & extras:\n\n' +
       '   🌟 First class — 100 QAR, credited toward your plan if you continue right after\n' +
       '   🎫 Single class — 250 QAR\n' +
@@ -87,18 +86,16 @@ const TEMPLATES = {
       '   📅 The monthly plan has a fixed price and covers 30 days from your start ' +
       "date — it isn't tied to calendar months, so you never pay for days before " +
       'you join and the price is the same every time.\n\n' +
-      '   ✨ Renew on the day your plan ends and you save 5% on the next month.\n\n' +
       'Payment is easiest by bank transfer or Fawran — please send us the ' +
       'screenshot. Would you like me to send the exact price for your schedule? 😊',
   },
   renewal: {
-    label: { ru: '🔁 Продление −5%', en: '🔁 Renewal −5%' },
+    label: { ru: '🔁 Продление', en: '🔁 Renewal' },
     text:
-      'A little bonus for you 🧡 If you renew your monthly plan on the day it ends, ' +
-      'you save 5% on the next month:\n\n' +
-      '   1×/week — 522.5 instead of 550\n' +
-      '   2×/week — 1,045 instead of 1,100\n' +
-      '   3×/week — 1,425 instead of 1,500\n\n' +
+      'Your monthly plan is ending soon — we would love to keep your place in the group 🧡\n\n' +
+      '   1×/week — 550\n' +
+      '   2×/week — 1,100\n' +
+      '   3×/week — 1,500\n\n' +
       'Shall I reserve the same days for the next month? 😊',
   },
   holidays: {

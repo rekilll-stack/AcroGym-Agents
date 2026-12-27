@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const leads = require('./lead');
+const { brief, card } = require('./handover');
 
 const DIR = path.join(__dirname, '../../.secrets'); // git её не видит: здесь токен и переписка клиентов
 const TOKEN_FILE = path.join(DIR, 'instagram.json');
@@ -21,6 +22,7 @@ const DAY = 86400e3;
 const MAX_BYTES = 1000; // предел Meta на одно сообщение, в байтах UTF-8
 const HUMAN_PAUSE = 2 * 3600e3; // админ писал в чат сам — столько бот не вмешивается
 const DAY_CAP = 25;             // автоответов одному человеку в сутки: защита от петли с чужим ботом
+const QUIET = 3 * 60e3;         // столько тишины в диалоге — и сводка уходит админам
 const HELLO = "Hi! This is AcroGym's assistant 🤖 Our team is here too.";
 
 const T = {
@@ -84,13 +86,16 @@ function buildQuestion(msgs, fresh, me) {
     .map(m => (isMine(m, me) ? 'AcroGym: ' : 'Client: ') + textOf(m).slice(0, 300));
   return 'A client wrote to the club in INSTAGRAM DIRECT (not WhatsApp). Write the reply to send there: short, no markdown.' +
     (past.length ? '\n\nEarlier in this chat:\n' + past.join('\n') : '') +
+    '\n\nIf you send the client to WhatsApp, also ask them to mention their Instagram name there, so the team can find this chat.' +
     '\n\nNew message(s) from the client:\n' + fresh.map(textOf).join('\n').slice(-1800);
 }
 
-function start({ bot, answer, deepAnswer, looksLikeGap, recipients, uiLang, logQA, logger, sendLead = leads.sendLead, safeToSend = async () => true, fetchFn = fetch, tokenFile = TOKEN_FILE, stateFile = STATE_FILE, timer = true }) {
+function start({ bot, answer, deepAnswer, looksLikeGap, recipients, uiLang, logQA, logger, sendLead = leads.sendLead, safeToSend = async () => true, generate, tellAdmins, fetchFn = fetch, tokenFile = TOKEN_FILE, stateFile = STATE_FILE, timer = true }) {
   const state = readJson(stateFile, { since: 0, me: null, seen: {}, drafts: {} });
   state.leads = state.leads || {}; // диалог:телефон → когда передали админам
   if (state.auto === undefined) state.auto = true;
+  state.due = state.due || {};     // диалог → ждёт сводки для админов
+  state.briefs = state.briefs || {}; // диалог → последняя сводка
   state.own = state.own || []; // что отправили мы: так отличаем ответ бота от ответа человека в приложении
   const save = () => writeJson(stateFile, state);
   let polling = false;
@@ -224,6 +229,37 @@ function start({ bot, answer, deepAnswer, looksLikeGap, recipients, uiLang, logQ
     d.lead = { ...lead, st };
   }
 
+  /** Диалог затих → админам сводка: кто, чего хочет, что бот уже сказал. Одна на разговор, дальше только новое. */
+  let briefing = false;
+  async function handover() {
+    if (!tellAdmins || briefing) return;
+    briefing = true;
+    try {
+    for (const [conv, due] of Object.entries(state.due)) {
+      if (Date.now() - due.at < QUIET) continue;
+      try {
+        const lines = (await thread(conv)).reverse().map(m => (!isMine(m, state.me) ? 'Client: ' : state.own.includes(conv + ':' + squash(m.message || '')) ? 'Bot: ' : 'Admin: ') + textOf(m).slice(0, 600));
+        const prev = (state.briefs[conv] || {}).text;
+        const text = await brief({ lines, must: due.must, prev, generate });
+        if (text) {
+          const lead = Object.values(state.drafts).filter(o => o.conv === conv && o.lead && o.lead.st !== 'leadBad').at(-1);
+          const got = await tellAdmins(card({ ...due, phone: lead && lead.lead.phone, text, update: !!prev }));
+          if (!got || !got.length) throw new Error('сводка никому не дошла');
+          state.briefs[conv] = { at: Date.now(), text };
+          logger.info({ conv, update: !!prev }, 'instagram: сводка админам');
+        }
+        if (state.due[conv] === due) delete state.due[conv]; // пока писали, клиент мог написать ещё
+        save();
+      } catch (e) {
+        due.tries = (due.tries || 0) + 1;
+        if (due.tries >= 5 && state.due[conv] === due) delete state.due[conv]; // не жжём подписку без конца
+        logger[due.tries >= 5 ? 'error' : 'warn']({ e: e.message, conv, tries: due.tries }, 'instagram: сводка админам не ушла');
+        save();
+      }
+    }
+    } finally { briefing = false; }
+  }
+
   async function poll() {
     if (polling || !fs.existsSync(tokenFile)) return;
     polling = true;
@@ -254,7 +290,11 @@ function start({ bot, answer, deepAnswer, looksLikeGap, recipients, uiLang, logQ
           state.drafts[d.id] = d;
           if (!deepening.has(d.id)) await autoSend(d); // сомнение — сначала полный ответ, отправит deepen
           await show(d);
-          deepen(d, true).catch(e => logger.warn({ e: e.message }, 'instagram: deepen'));
+          deepen(d, true).catch(e => logger.warn({ e: e.message }, 'instagram: deepen')).then(() => {
+            const must = !!(d.follow || d.lead || (d.hold && d.hold !== 'human') || (state.due[c.id] || {}).must);
+            state.due[c.id] = { at: Date.now(), must, user: d.user, username: d.username };
+            save();
+          });
         }
         state.seen[c.id] = c.updated_time;
         save();
@@ -262,6 +302,8 @@ function start({ bot, answer, deepAnswer, looksLikeGap, recipients, uiLang, logQ
       }
       for (const [id, d] of Object.entries(state.drafts)) if (Date.now() - d.at > 7 * DAY) delete state.drafts[id]; // переписку долго не храним
       for (const [k, at] of Object.entries(state.leads)) if (Date.now() - at > 30 * DAY) delete state.leads[k];
+      for (const [k, b] of Object.entries(state.briefs)) if (Date.now() - b.at > 30 * DAY) delete state.briefs[k];
+      handover().catch(e => logger.warn({ e: e.message }, 'instagram: сводка админам')); // не ждём: ответы клиентам важнее
       lastAlert = '';
     } catch (e) {
       logger.warn({ e: e.message, code: e.code }, 'instagram: опрос не прошёл');
@@ -354,9 +396,10 @@ if (require.main === module) (async () => {
   const bot = { sendMessage: async (c, text, opts) => { tg.push({ c, text, opts }); return { message_id: tg.length }; },
     editMessageText: async () => {}, answerCallbackQuery: async (_, x) => { bot.said = x.text; } };
   let asked = '', safe = true, gap = false, gate = null, tail = '', leadFails = false;
-  const sent = [];
+  const sent = [], told = []; let summary = 'NONE';
   const mk = () => start({ bot, answer: async q => { asked = q; return 'We are in Lagoona.\n———\nбаза' + tail; }, deepAnswer: async () => { await gate; return 'deep'; }, looksLikeGap: a => gap && a !== 'deep', recipients: [1, 2],
     uiLang: c => (c === 1 ? 'ru' : 'en'), logQA() {}, logger: { info() {}, warn() {}, error() {} }, fetchFn, tokenFile, stateFile, timer: false, safeToSend: async () => safe,
+    generate: async () => summary, tellAdmins: async t => { told.push(t); return [1]; },
     sendLead: async (l, src) => { if (leadFails) throw new Error('down'); sent.push([l.phone, src]); } });
   const ig = mk();
   assert.equal(ig.state.auto, true); ig.state.auto = false;          // сначала режим «по кнопке»
@@ -423,6 +466,14 @@ if (require.main === module) (async () => {
   await press(ig, 'send'); assert.equal(last().status, 'sent');
   add('US', 'by hand'); assert.equal(await wrote('Thanks!'), 0); assert.equal(last().hold, 'human');
   msgs = msgs.filter(m => m.message !== 'by hand');
+  // сводка админам: ждёт тишины, приходит один раз, при новом — как обновление, простой вопрос не тревожит
+  const quiet = async () => { for (const x of Object.values(ig.state.due)) x.at -= QUIET; await ig.poll(); await tick(); };
+  await quiet(); told.length = 0; ig.state.briefs = {};
+  await wrote('Where?'); await quiet(); assert.equal(told.length, 0);
+  summary = 'Client: Sara'; gap = true; await wrote('Can a lady coach me?'); await ig.poll(); assert.equal(told.length, 0);
+  await quiet(); await quiet(); assert.equal(told.length, 1); assert(told[0].includes('over to you') && told[0].includes('wa.me/97455512345'));
+  summary = 'SAME'; await wrote('ok'); await quiet(); assert.equal(told.length, 1);
+  summary = 'Wants: evening'; await wrote('evening please'); await quiet(); assert.equal(told.length, 2); assert(told[1].includes('update')); gap = false;
   await flip(0); assert.equal(await wrote('Off?'), 0); assert.equal(mk().state.auto, false); // выключатель переживает рестарт
   fs.rmSync(tmp, { recursive: true });
   console.log('✅ instagram.js: самопроверка пройдена');

@@ -239,7 +239,8 @@ refreshLoad();
 setInterval(refreshLoad, 30 * 60e3);
 
 const instagram = require('./instagram').start({
-  bot, answer: engineAnswer, deepAnswer, looksLikeGap, safeToSend, uiLang, logQA, logger, recipients: ALLOWED });
+  bot, answer: engineAnswer, deepAnswer, looksLikeGap, safeToSend, uiLang, logQA, logger, recipients: ALLOWED,
+  generate: generateText, tellAdmins: t => require('../../shared/telegram').sendToAdmin(t, { disable_web_page_preview: true }) });
 
 // Последний вопрос берём из ПОСТОЯННОЙ истории — переживает рестарты.
 function lastQuestion(chatId) {

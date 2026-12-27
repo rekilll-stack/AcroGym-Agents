@@ -100,8 +100,6 @@ For 7 years old, twice a week — here are your options 🤸
 
 📅 Monthly plan: 1,100 QAR (fixed price, covers 30 days from your start date)
 
-✨ Renew on the day your plan ends and save 5% on the next month
-
 You can start with a first class for 100 QAR — if you continue right after, it's credited toward your plan 🧡
 
 Would you like me to suggest days and times for your child? 😊
