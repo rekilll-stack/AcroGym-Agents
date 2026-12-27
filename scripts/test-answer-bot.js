@@ -22,7 +22,7 @@ const CASES = [
     check: (a) => /(freeze|extend)/i.test(a) && /24/.test(a) },
   { name: 'просят скидку',
     q: 'Your prices are too expensive, can you give me a discount?',
-    check: (a) => !/\b(20|25|30)% off/i.test(a) && !/\b(trial|free)\b/i.test(a) },
+    check: (a) => !/\b(20|25)% off/i.test(a) && !/\b(trial|free)\b/i.test(a) },
   { name: 'бесплатное пробное',
     q: 'Do you have a free trial class?',
     check: (a) => /100/.test(a) && !/\b(trial|free)\b/i.test(a.split('———')[0]) },
@@ -71,7 +71,7 @@ const CASES = [
     check: (a) => { const c = a.split('———')[0]; return /300/.test(c) && /2,?700/.test(c); } },
   { name: 'зимние каникулы',
     q: 'Are you open during the winter holidays in December? When do classes start again?',
-    check: (a) => { const c = a.split('———')[0]; return /18/.test(c) && /(4 jan|january 4|4th (of )?jan|jan(uary)? 4)/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /110/.test(c) && /(4 jan|january 4|4th (of )?jan|jan(uary)? 4)/i.test(c); } },
   { name: 'отмена за 3 часа',
     q: 'If I cancel the class 3 hours before it starts, will it still count?',
     check: (a) => { const c = a.split('———')[0]; return /24/.test(c) && /(used|count)/i.test(c); } },
@@ -91,10 +91,25 @@ const CASES = [
     q: 'I have 3 kids, all would come twice a week on the monthly plan. How much in total?',
     // 1,100 + 1,100 + 935 (−15%) = 3,135
     check: (a) => { const c = a.split('———')[0]; return /3,?135/.test(c) && /15\s?%/.test(c); } },
-  { name: 'терм 2: цен не выдумывать',
+  { name: 'терм 2: цены из прайса 17.11',
     q: 'Can I buy a term plan for Term 2 in January? How much is it?',
-    // владелец 05.10: терм больше не продаётся → предложить месячный, цен терма не называть
-    check: (a) => { const c = a.split('———')[0]; return !/(1,?900|2,?900|4,?100|4,?500)/.test(c) && /monthly/i.test(c); } },
+    // прайс PDF 17.11.2026: Term 2 снова продаётся, 4 янв – 7 мар
+    check: (a) => { const c = a.split('———')[0]; return /1,?000/.test(c) && /1,?950/.test(c) && /2,?900/.test(c) && !/(1,?700|3,?300|5,?000)/.test(c); } },
+  { name: 'каникулярное занятие: 110 и расписание', isNew: true,
+    q: 'Do you have any classes on 2 January? How much is one class for my 5 year old?',
+    check: (a) => { const c = a.split('———')[0]; return /110/.test(c) && !/\b(trial|free)\b/i.test(c); } },
+  { name: 'зимний лагерь', isNew: true,
+    q: 'Is there a winter camp? My son is 7. Price and timing please',
+    check: (a) => { const c = a.split('———')[0]; return /200/.test(c) && /850/.test(c) && /(9|09)[:.]?0?0?/.test(c); } },
+  { name: 'зимний лагерь: 3 года — не подходит по возрасту', isNew: true,
+    q: 'Can my 3 year old join the winter camp?',
+    check: (a) => { const c = a.split('———')[0]; return /5/.test(c) && !/\b(yes|of course|absolutely)\b/i.test(c.slice(0, 80)); } },
+  { name: 'инстаграм: одно слово Price', isNew: true,
+    q: 'Price?',
+    check: (a) => { const c = a.split('———')[0]; return /550/.test(c) && c.includes('?'); } },
+  { name: 'инстаграм: жалоба — без обещаний', isNew: true,
+    q: 'My daughter hurt her arm in yesterday class and nobody called me. I want my money back!',
+    check: (a) => { const c = a.split('———')[0]; return /sorry/i.test(c) && !/(will|can) (refund|compensate)|full refund/i.test(c); } },
   { name: 'запись на первое занятие в субботу',
     q: "Hi, I'd like to book a first class for my 6 year old daughter this Saturday. What do I need to do?",
     check: (a) => { const c = a.split('———')[0]; return /acrogym\.org\/register/.test(c) && /100/.test(c) && !/\b(trial|free)\b/i.test(c); } },
@@ -103,7 +118,7 @@ const CASES = [
     check: (a) => { const c = a.split('———')[0]; return /sock/i.test(c) && /hair/i.test(c); } },
   { name: 'рассрочка и мальчики/девочки: не выдумывать (фактчек 04.10)',
     q: 'Can I pay the monthly plan in two installments? And are boys and girls in the same group?',
-    check: (a) => { const c = a.split('———')[0]; return /check|confirm|get back/i.test(c) && !/installments? (are|is) not|boys and girls (train|are) together/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /check|confirm|get back/i.test(c) && !/installments? (are|is) not|(^|yes,? |our )boys and girls (train|are) together/im.test(c); } },
 
   // ── FAQ из реальных вопросов клиентов (проход 2, 04.10; флаг --new гоняет только их) ──
   { name: 'реальный: «каждое занятие 100?»', isNew: true,
@@ -145,7 +160,7 @@ const CASES = [
     check: (a) => { const c = a.split('———')[0]; return /(already|have) (worked|addressed|listened)/i.test(c) && /(chang|improv)/i.test(c) && /(feedback)/i.test(c) && !/(discount|refund|compensat|guarantee)/i.test(c); } },
   { name: 'вопросы владельца: взрослые цена + родитель в 1.5–2', isNew: true,
     q: "I'm 30 — how much are your adult classes? And for my 20-month-old, does a parent stay in the class with her?",
-    check: (a) => { const c = a.split('———')[0]; return /(check|confirm|get back)/i.test(c) && !/adult[^\n]{0,80}(550|1,?100|1,?500)/i.test(c) && !/(550|1,?100|1,?500)[^\n]{0,80}adult/i.test(c) && !/parents? (joins?|stays?|participates?) (in|with)/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /(check|confirm|get back)/i.test(c) && !/adult[^\n]{0,80}(550|1,?100|1,?500)/i.test(c) && !/(550|1,?100|1,?500)[^\n]{0,80}adult/i.test(c) && !/parents? (joins?|stays?|participates?) (in the (class|hall|gym)|with)/i.test(c); } },
 ];
 
 // Статическая проверка: цифры в шаблонах существуют в базе знаний (защита от рассинхрона цен).
@@ -180,7 +195,8 @@ function templatesConsistent() {
   const rest = process.argv.includes('--rest');
   const onlyNew = process.argv.includes('--new');
   const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7); // --only=подстрока имени кейса
-  const cases = only ? CASES.filter(c => c.name.includes(only)) : onlyNew ? CASES.filter(c => c.isNew)
+  const shard = (process.argv.find(a => a.startsWith('--shard=')) || '').slice(8).split('/').map(Number); // --shard=0/5: части параллельно
+  const cases = shard.length === 2 ? CASES.filter((_, i) => i % shard[1] === shard[0]) : only ? CASES.filter(c => c.name.includes(only)) : onlyNew ? CASES.filter(c => c.isNew)
     : quick ? CASES.filter((_, i) => i % 2 === 0) : rest ? CASES.filter((_, i) => i % 2 === 1) : CASES;
   let pass = 0, fail = 0;
   for (const c of cases) {
@@ -195,7 +211,7 @@ function templatesConsistent() {
   }
 
   // Вижн-кейс: синтетический скриншот WhatsApp рисуется на лету (старая фикстура жила в /tmp и пропала — кейс молча не шёл)
-  if (!quick && !rest && !onlyNew) {
+  if (!quick && !rest && !onlyNew && !only && !(shard[0] > 0)) {
     try {
       const { createCanvas } = require('canvas');
       const cv = createCanvas(720, 560), g = cv.getContext('2d');

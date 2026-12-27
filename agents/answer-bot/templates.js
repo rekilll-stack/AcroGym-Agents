@@ -13,6 +13,10 @@ const TEMPLATES = {
       '   1×/week — 550\n' +
       '   2×/week — 1,100\n' +
       '   3×/week — 1,500\n\n' +
+      '🗓 Term 2 plan — 4 January to 7 March, one payment:\n\n' +
+      '   1×/week — 1,000\n' +
+      '   2×/week — 1,950\n' +
+      '   3×/week — 2,900\n\n' +
       '✨ Renewal bonus: renew your monthly plan on the day it ends — save 5% on the next month\n\n' +
       '🤸 Getting started & extras:\n\n' +
       '   🌟 First class — 100 QAR, credited toward your plan if you continue right after\n' +
@@ -31,7 +35,7 @@ const TEMPLATES = {
     text:
       'Hello! 👋 This is AcroGym — thank you for your interest! 🧡\n\n' +
       "We're open at Lagoona Mall, 1st floor, Doha — classes are running now! 🤸\n\n" +
-      'We have classes for kids aged 1.5 to 16 in small groups matched by age, and adult ' +
+      'We have classes for kids aged 2 to 16 in small groups matched by age, and adult ' +
       'classes for 18+ too. The first class is 100 QAR — if you continue, it counts ' +
       'toward your package.\n\n' +
       'Would you like me to find a time for your child this week? 😊',
@@ -103,7 +107,8 @@ const TEMPLATES = {
     label: { ru: '🗓 Каникулы', en: '🗓 Holidays' },
     text:
       'Here are our breaks this season 🗓\n\n' +
-      '   ❄️ Winter break: 18 Dec – 3 Jan — classes resume on 4 January\n' +
+      '   ❄️ Winter holidays: until 3 January — special holiday timetable, 110 QAR per class; ' +
+      'regular classes resume on 4 January\n' +
       '   🌸 Spring break: 8 – 20 March — classes resume on 21 March\n\n' +
       'The season runs until 24 June — the last week of classes is 18–24 June ' +
       "(your group's last class depends on its day). 🤸",

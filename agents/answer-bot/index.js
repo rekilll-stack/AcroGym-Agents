@@ -197,6 +197,10 @@ async function sendAnswer(chatId, answer, extraRows = []) {
   }
 }
 
+// Личка Instagram: черновики приходят сюда, клиенту уходит только по кнопке. Без токена выключено.
+const instagram = require('./instagram').start({
+  bot, answer: engineAnswer, deepAnswer, looksLikeGap, uiLang, logQA, logger, recipients: ALLOWED });
+
 // Последний вопрос берём из ПОСТОЯННОЙ истории — переживает рестарты.
 function lastQuestion(chatId) {
   const stored = history._lastQ && history._lastQ[String(chatId)];
@@ -271,6 +275,7 @@ bot.on('message', async (msg) => {
     await bot.sendMessage(chatId, 'Sorry, this is a private assistant bot for the AcroGym team.').catch(() => {});
     return;
   }
+  if (await instagram.onReply(msg)) return;
 
   // ── Команды ──
   if (text === '/start' || text === '/help') return void bot.sendMessage(chatId, START_TEXTS[uiLang(chatId)], { reply_markup: mainKeyboard(chatId) }).catch(() => {});
@@ -384,6 +389,10 @@ async function answerText(chatId, text) {
 bot.on('callback_query', async (query) => {
   const data = query.data || '';
   const msg = query.message;
+  if (data.startsWith('ig:')) {
+    if (!msg || !ALLOWED.includes(msg.chat.id)) return void bot.answerCallbackQuery(query.id).catch(() => {});
+    return void instagram.onButton(query);
+  }
   if (data.startsWith('lang:')) {
     const chatId = msg && msg.chat && msg.chat.id;
     if (!chatId || !ALLOWED.includes(chatId)) return void bot.answerCallbackQuery(query.id).catch(() => {});
@@ -474,10 +483,10 @@ cron.schedule('0 9 * * 1', () => {
   bot.sendMessage(OWNER_ID, out.slice(0, 4000)).catch(() => {});
 }, { timezone: process.env.TIMEZONE || 'Asia/Qatar' });
 
-writeHeartbeat('answer-bot', 'started v2');
-// Пульс каждые 5 минут: getMe (жив ли Telegram-канал) + самолечение поллинга.
+// Пульс сразу и каждые 5 минут: getMe (жив ли Telegram-канал) + самолечение поллинга.
 // Watchdog следит за свежестью этого heartbeat и рестартует при зависании.
-setInterval(async () => {
+// Heartbeat — только после настоящего getMe: прежний «started v2» при старте без связи с Telegram давал ложное «✅ восстановлен» (18.11).
+async function pulse() {
   try {
     if (!bot.isPolling()) {
       logger.warn('polling мёртв — перезапускаю');
@@ -488,5 +497,7 @@ setInterval(async () => {
   } catch (e) {
     logger.warn({ e: e.message }, 'пульс не прошёл — heartbeat не обновляю');
   }
-}, 5 * 60 * 1000);
+}
+pulse();
+setInterval(pulse, 5 * 60 * 1000);
 logger.info({ allowed: ALLOWED, owner: OWNER_ID }, 'Answer-bot v2 running ✅ (память, обучение, советы)');
