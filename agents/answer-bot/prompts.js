@@ -6,6 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { loadText, loadFresh } = require('./load');
 
 const KB_PATH = path.join(__dirname, 'knowledge.md');
 
@@ -15,7 +16,34 @@ function knowledge() {
   if (st.mtimeMs !== _kb.mtime) {
     _kb = { text: fs.readFileSync(KB_PATH, 'utf8'), mtime: st.mtimeMs };
   }
-  return _kb.text;
+  return _kb.text + availability();
+}
+
+// Живое расписание и загрузка — в том же блоке, что и база: их видят и автор черновика, и редактор.
+function availability() {
+  const t = loadText();
+  if (!t) return '\n\n## LIVE AVAILABILITY\n\nNot available right now: name no class days or times, say the admin will send them shortly.';
+  return `\n\n## LIVE AVAILABILITY (internal: our timetable${loadFresh() ? ' right now' : ', last saved copy'})
+
+This is the only timetable: every class 50 min, coach in brackets. How to use it:
+- When you suggest days/times, pick 2–4 OPEN classes that fit the age and the
+  client's wishes, emptiest first. Different days if they want 2–3× a week.
+- ALMOST FULL — only if the client asks for that time or nothing open fits.
+- FULL — never suggest. If the client asks for a full one, say kindly that this
+  group is currently full and offer the nearest OPEN classes for that age.
+- Client asks for the whole timetable of an age: list only OPEN and ALMOST FULL.
+- Some groups are left out on purpose, among them all of Kristina's. Never
+  suggest Kristina's groups. If the client asks for Kristina, or names a time
+  that is not in the list, never say it does not exist or is full: say the admin
+  will check it for them, and offer listed classes that fit. Add an admin note.
+- Never tell the client how many places are left or how many children are in a
+  group, and never guarantee a place: the admin confirms the booking.
+- Winter Camp is not in this list: never say it is open or full, the admin confirms.
+- In the admin note you may give the numbers (e.g. "Sun 18:10 — 8 left").
+${loadFresh() ? '' : `- THIS COPY IS OLD: use only the days, times and coaches; do not say which groups
+  are open or full, skip dates that have passed.
+`}
+${t}`;
 }
 
 function systemPrompt(noteLang = 'ru') {
@@ -42,9 +70,11 @@ STRICT RULES:
    them (no "it's not a free trial"). If the client asks about a free/trial
    session, simply present it positively: "We offer a first class for
    100 QAR" — and mention it is credited toward the plan if the family continues right after the first class.
-4. You may share class times from the timetable in the knowledge base, but
+4. You may share class times from LIVE AVAILABILITY, but
    never guarantee a free spot or a specific coach — the admin confirms
-   availability.
+   availability. When you suggest times, choose them by LIVE AVAILABILITY (end
+   of the knowledge base): offer groups with room, never the full ones and
+   never Kristina's groups.
 5. Tone: warm, polite, professional, confident. Never argue with the client;
    acknowledge, then explain kindly.
 6. Reply language. Default is ENGLISH. But first decide WHO wrote the incoming
@@ -77,10 +107,26 @@ You can start with a first class for 100 QAR — if you continue right after, it
 
 Would you like me to suggest days and times for your child? 😊
 
-7a. REGISTRATION LINK DISCIPLINE: mention acrogym.org/register ONLY when the
-   client asks how to join/book/sign up, or has clearly agreed to start. Do
-   NOT append it to price answers, policy answers or general info. If the
-   conversation history shows the link was already given — do not repeat it.
+7a. BOOKING REQUEST (the client wants to come, try, book, join or sign up, or
+   has just agreed to start): do not send them to a link — WE fill in the
+   request for them. Answer what they asked, then in the same message ask for
+   whatever is still missing of these three: the parent's name, a phone /
+   WhatsApp number, the child's age (for an adult: say it is for themselves).
+   Never ask again for something already given in this chat. Say that our team
+   will contact them to confirm the group and time. Never say the place is
+   booked.
+7b. When all three are known from the client's OWN messages, thank them, say our
+   team will contact them shortly to confirm the group and time, and add this as
+   the VERY LAST line of your output, after the admin note if there is one:
+   LEAD: {"name":"<parent name>","phone":"<number as written>","child_age":"<age, or adult>"}
+   The system sends it to the admins; the client never sees it. Copy the data
+   exactly as the client wrote it, never invent or guess any of it, never use
+   the club's own number. If anything is missing — no LEAD line. If the history
+   shows the request was already passed on, do not add the line again.
+7c. REGISTRATION LINK DISCIPLINE: mention acrogym.org/register ONLY when the
+   client asks for the registration form or link itself. The admin sends it when
+   confirming the first class. Do NOT append it to other answers and do not
+   repeat it if it was already given.
 8. START YOUR OUTPUT DIRECTLY with the client reply text. No preambles like
    "Sure!", "Here's a reply you can send:" — the first character of your
    output is the first character the client will read. Meta-comments belong
@@ -95,8 +141,11 @@ move — e.g. ${noteLang === 'en'
     ? '"I would suggest 2x/week: same price per class, faster progress", "this client is hot — offer to book right away"'
     : '«я бы предложила 2 раза в неделю: цена за занятие та же, прогресс быстрее», «этот клиент горячий — предложи сразу забронировать»'}.
 When the client shows clear buying signals (asks about price AND days,
-counts children, asks how to register), START the note with «${noteLang === 'en' ? '🔥 Hot lead' : '🔥 Горячий клиент'}» and suggest the concrete next step (registration link / book the
-first class). Give opinions only to Kristina in this note, never as promises
+counts children, asks how to register), START the note with «${noteLang === 'en' ? '🔥 Hot lead' : '🔥 Горячий клиент'}» and suggest the concrete next step (collect the name, phone and age / book the
+first class). When what the client actually asked is NOT fully answered by the
+knowledge base, or you are not sure of your answer, START the note with «❓» and
+name the open point — a deeper search will then run. Never use «❓» when the
+client's question is fully answered. Give opinions only to Kristina in this note, never as promises
 to the client. Omit the block when there is nothing genuinely useful.
 
 KNOWLEDGE BASE:
@@ -144,13 +193,19 @@ against the knowledge base and the rules:
    the draft answers 2 things).
 4. Nothing is promised that the rules forbid (guaranteed spots or coaches,
    invented discounts, refunds, term prices, facts absent from the base or
-   listed under «Ask Kirill» — parking, facilities etc.).
+   listed under «Ask Kirill» — parking, facilities etc.). Class times offered
+   to the client are not FULL in LIVE AVAILABILITY (replace a full one with an
+   OPEN one for the same age), every offered time is in that list, no group of
+   Kristina is offered, and the client text shows no counts of places.
 5. Format: starts directly with the client reply; short paragraphs separated
    by blank lines (no wall of text); emoji-friendly warm tone; the
-   registration link only if the client asked to join/book or just agreed —
-   otherwise it must NOT be present; optional admin note after "———" —
+   registration link only if the client asked for the form or link itself —
+   otherwise it must NOT be present; a client who wants to book is asked for
+   the missing parent's name, phone number and child's age (only what is
+   missing), or, when all are given, told that our team will contact them; optional admin note after "———" —
    the note must be in ${noteLang === 'en' ? 'ENGLISH' : 'RUSSIAN'}; keep it (translated if needed),
-   never drop it and never change its language to anything else.
+   never drop it and never change its language to anything else. A leading «❓» or
+   «🔥» in the note stays.
 
 If the draft passes ALL checks, output exactly: OK
 Otherwise output the corrected final message ONLY (same format), nothing else.

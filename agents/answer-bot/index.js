@@ -12,9 +12,10 @@ const fs = require('fs');
 const path = require('path');
 const TelegramBot = require('node-telegram-bot-api');
 const cron = require('node-cron');
-const { generateText } = require('../content-bot/llm');
 const { buildAnswerPrompt, buildFactPrompt, buildReviewPrompt, KB_PATH } = require('./prompts');
-const { answer: engineAnswer, deepAnswer } = require('./engine');
+const { answer: engineAnswer, deepAnswer, looksLikeGap, generateText, safeToSend } = require('./engine');
+const { refreshLoad, watchChanges } = require('./load');
+const { takeLead, sendLead, card, parseCard } = require('./lead');
 const { TEMPLATES } = require('./templates');
 const { createLogger } = require('../../shared/logger');
 const { writeHeartbeat } = require('../../shared/heartbeat');
@@ -49,6 +50,7 @@ function saveHistorySoon() {
   }, 1500);
 }
 function pushHistory(chatId, role, text) {
+  if (role === 'assistant') text = takeLead(text).text;
   const key = String(chatId);
   // Последний вопрос храним отдельно: длинные ответы вытесняют его из
   // истории (кап 8000 символов), а кнопкам 🔄/✂️ он нужен всегда.
@@ -75,8 +77,6 @@ function logQA(chatId, q, a, gap) {
     fs.appendFileSync(LOG_PATH, JSON.stringify({ ts: new Date().toISOString(), chatId, q: q.slice(0, 500), a: a.slice(0, 500), gap }) + '\n');
   } catch (_) {}
 }
-const GAP_MARKERS = [/let me (check|confirm)/i, /i'?ll check/i, /get back to you/i, /уточни у кирилла/i, /нет в базе/i, /в базе н[ие]т/i];
-function looksLikeGap(answer) { return GAP_MARKERS.some(r => r.test(answer)); }
 function readGaps(limit = 15) {
   try {
     const lines = fs.readFileSync(LOG_PATH, 'utf8').trim().split('\n');
@@ -102,7 +102,8 @@ function uiLang(chatId) { return getPreferredLanguage(chatId) === 'en' ? 'en' : 
 const STR = {
   ru: {
     thinking: '⏳ Думаю над прошлым вопросом — этот отвечу следом.',
-    deep: '🔎 Нестандартный вопрос — ищу полный ответ в памяти клуба и документах (до минуты)…',
+    deep: '🔎 Выше — быстрый черновик, клиенту пока не отправляй: ищу полный ответ в памяти клуба и документах (обычно 1–2 минуты)…',
+    deepFail: '⚠️ Полнее ответить не получилось: черновик выше в силе, спорное уточни у Кирилла.',
     tooShort: 'Напиши вопрос словами или перешли сообщение клиента — отвечу 🤸',
     forgot: '🧹 Диалог забыт, начинаем с чистого листа.',
     tplPick: '📎 Готовые тексты — жми, пришлю для копирования:',
@@ -125,7 +126,8 @@ const STR = {
   },
   en: {
     thinking: '⏳ Still thinking about the previous question — yours is next.',
-    deep: '🔎 Non-standard question — searching the club memory and documents for a full answer (up to a minute)…',
+    deep: '🔎 Above is a quick draft, please do not send it yet: I am searching the club memory and documents for the full answer (usually 1–2 minutes)…',
+    deepFail: '⚠️ I could not find a fuller answer: the draft above stands, please check the open point with Kirill.',
     tooShort: 'Type the question in words or forward the client message — I will answer 🤸',
     forgot: '🧹 Conversation cleared, starting fresh.',
     tplPick: '📎 Ready-made texts — tap one to get a copyable message:',
@@ -182,7 +184,8 @@ const queued = new Map();  // chatId → отложенное сообщение
 
 // Ответ шлём ДВУМЯ сообщениями: клиентская часть (чистая, для копирования)
 // с кнопками — и, отдельно, пометка для админа. Так Copy берёт только англ. текст.
-async function sendAnswer(chatId, answer, extraRows = []) {
+async function sendAnswer(chatId, out, extraRows = []) {
+  const { text: answer, lead } = takeLead(out);
   const [client, ...noteParts] = answer.split(/\n?———\n?/);
   const note = noteParts.join(' ').trim();
   const rows = [[
@@ -195,11 +198,48 @@ async function sendAnswer(chatId, answer, extraRows = []) {
     const head = uiLang(chatId) === 'en' ? '💬 Note for you:' : '💬 Для тебя:';
     await bot.sendMessage(chatId, (head + '\n' + note).slice(0, 4000), { disable_web_page_preview: true }).catch(() => {});
   }
+  if (lead) { // клиент дал данные для записи: админ проверяет глазами и отправляет одной кнопкой
+    const en = uiLang(chatId) === 'en';
+    await bot.sendMessage(chatId, (en ? '📝 Booking request' : '📝 Заявка на первое занятие') + '\n\n' + card(lead), {
+      reply_markup: { inline_keyboard: [[{ text: en ? '📨 Send to admins' : '📨 Передать админам', callback_data: 'lead' }]] } }).catch(() => {});
+  }
 }
 
-// Личка Instagram: черновики приходят сюда, клиенту уходит только по кнопке. Без токена выключено.
+const leadBusy = new Set();
+async function onLeadButton(query) {
+  const { chat, message_id: id, text } = query.message;
+  const en = uiLang(chat.id) === 'en', key = chat.id + ':' + id;
+  const say = (t, alert = false) => bot.answerCallbackQuery(query.id, { text: t.slice(0, 190), show_alert: alert }).catch(() => {});
+  if (leadBusy.has(key)) return say(en ? 'Already sent' : 'Уже отправлено');
+  leadBusy.add(key); // двойное нажатие не создаст вторую заявку
+  try {
+    const lead = parseCard(text);
+    if (!lead) throw new Error(en ? 'no name or phone' : 'нет имени или телефона');
+    await sendLead(lead, 'whatsapp');
+  } catch (e) {
+    leadBusy.delete(key);
+    logger.error({ e: e.message }, 'заявка не ушла');
+    return say((en ? '⚠️ Not sent: ' : '⚠️ Не отправилось: ') + e.message, true);
+  }
+  say(en ? '✅ Sent' : '✅ Отправлено');
+  await bot.editMessageText(text + '\n\n' + (en ? '✅ Sent to admins' : '✅ Передано админам'), { chat_id: chat.id, message_id: id }).catch(() => {});
+}
+
+// Личка Instagram: бот отвечает сам, сюда приходит копия (владелец 27.12). Без токена выключено.
+// Расписание изменилось — бот уже отвечает по-новому, владельцу короткое сообщение (27.12)
+watchChanges((added, removed) => {
+  const kb = fs.readFileSync(KB_PATH, 'utf8');
+  const fresh = [...new Set(added.map((g) => g.split(' · ')[2]).filter((c) => c && !kb.includes(c)))];
+  const list = (head, x) => (x.length ? `\n\n${head}\n` + x.slice(0, 20).map((g) => '• ' + g).join('\n') + (x.length > 20 ? `\n… ещё ${x.length - 20}` : '') : '');
+  bot.sendMessage(OWNER_ID, '🔄 Расписание изменилось, бот уже отвечает по-новому.' + list('➕ Появились:', added) + list('➖ Убраны:', removed)
+    + (fresh.length ? `\n\n👤 Новый тренер: ${fresh.join(', ')}. Напишите мне одним сообщением «Запомни: …», мужчина это или женщина и какой опыт, иначе клиентам отвечу «уточню».` : ''))
+    .catch((e) => logger.warn({ e: e.message }, 'не отправил изменения расписания'));
+});
+refreshLoad();
+setInterval(refreshLoad, 30 * 60e3);
+
 const instagram = require('./instagram').start({
-  bot, answer: engineAnswer, deepAnswer, looksLikeGap, uiLang, logQA, logger, recipients: ALLOWED });
+  bot, answer: engineAnswer, deepAnswer, looksLikeGap, safeToSend, uiLang, logQA, logger, recipients: ALLOWED });
 
 // Последний вопрос берём из ПОСТОЯННОЙ истории — переживает рестарты.
 function lastQuestion(chatId) {
@@ -210,6 +250,23 @@ function lastQuestion(chatId) {
     if (h[i].role === 'user' && !h[i].text.startsWith('[скриншот')) return h[i].text;
   }
   return null;
+}
+
+// Есть сомнение: быстрый черновик сразу, полный ответ следом (владелец 27.12: «умные, но быстро»).
+async function goDeeper(chatId, draft, question, hist) {
+  const ask = [[{ text: S(chatId).btnAsk, callback_data: 'ask_owner' }]];
+  await sendAnswer(chatId, draft, ask);
+  await bot.sendMessage(chatId, S(chatId).deep).catch(() => {});
+  await bot.sendChatAction(chatId, 'typing').catch(() => {});
+  let full;
+  try { full = await deepAnswer(question, hist, uiLang(chatId)); }
+  catch (e) {
+    logger.warn({ e: e.message }, 'deep answer failed — остаётся черновик');
+    await bot.sendMessage(chatId, S(chatId).deepFail).catch(() => {});
+    return draft;
+  }
+  await sendAnswer(chatId, takeLead(draft).lead ? takeLead(full).text : full, looksLikeGap(full) ? ask : []); // заявка уже показана с черновиком
+  return full;
 }
 
 // Скриншот переписки WhatsApp → вижн: бот читает картинку и отвечает клиенту.
@@ -232,15 +289,10 @@ async function handleScreenshot(msg) {
     const hist = history[String(chatId)] || [];
     let answer = await engineAnswer(q, hist, [{ media_type: 'image/jpeg', data }], uiLang(chatId));
     if (looksLikeGap(answer)) { // глубокий режим и для скриншотов: картинку уже прочитал первый проход — даём его черновик
-      await bot.sendMessage(chatId, S(chatId).deep).catch(() => {});
-      await bot.sendChatAction(chatId, 'typing').catch(() => {});
       const dq = (caption ? caption + '\n\n' : '') + 'A client wrote in WhatsApp (screenshot). The first draft reply, written after reading the screenshot, was:\n"""\n' +
         answer + '\n"""\nResearch the open points and write the full reply to the client.';
-      try { answer = await deepAnswer(dq, hist, uiLang(chatId)); }
-      catch (e) { logger.warn({ e: e.message }, 'deep answer (screenshot) failed — отправляю обычный'); }
-    }
-    const shotRows = looksLikeGap(answer) ? [[{ text: S(chatId).btnAsk, callback_data: 'ask_owner' }]] : [];
-    await sendAnswer(chatId, answer, shotRows);
+      answer = await goDeeper(chatId, answer, dq, hist);
+    } else await sendAnswer(chatId, answer);
     pushHistory(chatId, 'user', '[скриншот переписки]' + (caption ? ' ' + caption : ''));
     pushHistory(chatId, 'assistant', answer);
     logQA(chatId, '[screenshot] ' + caption, answer, looksLikeGap(answer));
@@ -361,14 +413,8 @@ async function answerText(chatId, text) {
     await bot.sendChatAction(chatId, 'typing').catch(() => {});
     const hist = history[String(chatId)] || [];
     let answer = await engineAnswer(text, hist, null, uiLang(chatId));
-    if (looksLikeGap(answer)) { // нестандартный вопрос → ищем в памяти клуба и документах (владелец 05.10)
-      await bot.sendMessage(chatId, S(chatId).deep).catch(() => {});
-      await bot.sendChatAction(chatId, 'typing').catch(() => {});
-      try { answer = await deepAnswer(text, hist, uiLang(chatId)); }
-      catch (e) { logger.warn({ e: e.message }, 'deep answer failed — отправляю обычный'); }
-    }
-    const extraRows = looksLikeGap(answer) ? [[{ text: S(chatId).btnAsk, callback_data: 'ask_owner' }]] : [];
-    await sendAnswer(chatId, answer, extraRows);
+    if (looksLikeGap(answer)) answer = await goDeeper(chatId, answer, text, hist); // нестандартный вопрос (владелец 05.10)
+    else await sendAnswer(chatId, answer);
     pushHistory(chatId, 'user', text);
     pushHistory(chatId, 'assistant', answer);
     logQA(chatId, text, answer, looksLikeGap(answer));
@@ -392,6 +438,10 @@ bot.on('callback_query', async (query) => {
   if (data.startsWith('ig:')) {
     if (!msg || !ALLOWED.includes(msg.chat.id)) return void bot.answerCallbackQuery(query.id).catch(() => {});
     return void instagram.onButton(query);
+  }
+  if (data === 'lead') {
+    if (!msg || !ALLOWED.includes(msg.chat.id)) return void bot.answerCallbackQuery(query.id).catch(() => {});
+    return void onLeadButton(query);
   }
   if (data.startsWith('lang:')) {
     const chatId = msg && msg.chat && msg.chat.id;

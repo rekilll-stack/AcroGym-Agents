@@ -23,9 +23,8 @@ function getClient() {
   return _client;
 }
 
-// Owner's call (2026-07-25): everything on Opus 5 ($5/$25 per MTok) — supersedes
-// the 2026-07-02 "everything on Sonnet 5" decision now that Opus 5 is out.
-const DEFAULT_MODEL      = 'claude-opus-5';
+// Owner's call (2026-12-27): everything on Opus 5.6 ($4/$20 per MTok).
+const DEFAULT_MODEL      = 'claude-opus-5-6';
 const DEFAULT_MAX_TOKENS = 1024;
 const MAX_RETRIES        = 3;
 const BASE_DELAY_MS      = 1000;
@@ -108,6 +107,7 @@ function _estimateCost(model, inputTokens, outputTokens) {
     'claude-sonnet-4-5': { input: 3.0, output: 15.0 },
     'claude-sonnet-4-6': { input: 3.0, output: 15.0 },
     'claude-sonnet-5':   { input: 3.0, output: 15.0 }, // sticker; intro $2/$10 через 2026-08-31
+    'claude-opus-5-6':   { input: 4.0, output: 20.0 },
     'claude-opus-5':     { input: 5.0, output: 25.0 },
     'claude-opus-4-8':   { input: 5.0, output: 25.0 },
     'claude-opus-4-7':   { input: 5.0, output: 25.0 },

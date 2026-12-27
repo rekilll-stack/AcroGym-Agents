@@ -23,7 +23,8 @@ file when prices/rules change._
 - Kids' groups from **2 years to 16** in small groups matched by age, plus
   **adult classes 18+**. Every class is **50 minutes**.
 - Group size: **10 places**; morning classes (before 12:00) Sun–Thu have
-  **6 places**, Friday morning (Andrey) **8 places**; 2–3 groups always 6.
+  **6 places**, Friday morning (Andrey) **8 places**. The same rule applies to
+  the 2–3 groups: weekday mornings 6; Thu 14:20 and Sat 10:00 — 10.
 - Contacts: WhatsApp **+974 7085 9382** · email **info@acrogym.org** ·
   Instagram **@acrogymqatar** · site **acrogym.org** · registration form
   **acrogym.org/register** (takes ~3 min) · privacy: acrogym.org/privacy.
@@ -32,8 +33,9 @@ file when prices/rules change._
 ## Location
 
 - **Lagoona Mall, 1st Floor, Doha** (West Bay Lagoon, Lusail Street).
-- Lagoona Mall has basement parking. Whether it is free, and which entrance is
-  closest to us — not confirmed (see Ask Kirill).
+- Parking and entrance: the mall has its own **underground parking**; the
+  entrance to use is **Gate 1** (owner 27.12). Say this simply and confidently.
+  Only if asked about the parking fee — "let me check".
 - NEVER give the address from the website's Contact section (Zone 24) — that
   is the company's legal address, not the gym.
 
@@ -54,24 +56,16 @@ file when prices/rules change._
   18 – 24 June, and each group's last class falls on its own weekday that
   week (Fri groups 18 June … Thu groups 24 June).
 - School mid-term break (25 – 31 Oct 2026): classes run as usual.
-- Public holidays, Ramadan or Eid timings — not confirmed, check with the team.
+- Ramadan and Eid: no changes for now — classes run on the usual timetable; if
+  anything changes, we will tell families in advance (owner 27.12). Other
+  public holidays — not confirmed, check with the team.
 
 ## Winter holidays: special timetable & Winter Camp (until 3 Jan 2027)
 
 Offer only dates that are still ahead; from 4 Jan ignore this whole section.
 
-**Holiday classes** (50 min, max 10 children; checked against in2 on 26.12.2026):
-
-| Date | Classes (age) |
-|---|---|
-| Sun 27 Dec | 14:20 (4–6) · 15:20 (7–10) · 16:15 (3–4) · 17:10 (5–7) · 18:10 (7–10) |
-| Mon 28 Dec | 14:20 (3–4) · 15:20 (5–7) · 16:15 (7–10) · 17:10 (4–6) · 18:10 (7–10) |
-| Tue 29 Dec | 14:20 (4–6) · 15:20 (7–10) · 16:15 (3–4) · 17:10 (5–7) · 18:10 (7–10) |
-| Wed 30 Dec | 14:20 (3–4) · 15:20 (5–7) · 16:15 (7–10) · 17:10 (4–6) · 18:10 (7–10) |
-| Thu 31 Dec | 14:20 (2–3) · 15:20 (5–7) · 16:15 (4–6) · 17:10 (7–10) |
-| Fri 1 Jan | no classes |
-| Sat 2 Jan | 10:00 (3–4) · 11:00 (7–10) · 12:00 (5–7) · 13:00 (4–6) |
-| Sun 3 Jan | 14:20 (4–6) · 15:20 (7–10) · 16:15 (3–4) · 17:10 (5–7) |
+**Holiday classes** (50 min, max 10 children): dates, times and ages are under
+«Single dates» in LIVE AVAILABILITY. No classes on Fri 1 Jan.
 
 - Price: **110 QAR per holiday class** (owner 15.12). This price is for
   holiday classes only; outside the holidays a single class is 250.
@@ -85,51 +79,40 @@ Offer only dates that are still ahead; from 4 Jan ignore this whole section.
 - **200 QAR per day · 850 QAR for 5 days.** Current AcroGym clients −10%
   (180 / 765). 3rd child from one family −15% (170 / 722.50). Both together —
   not confirmed: "let me check".
+- Coming for just **1 or 2 days is fine** (owner 27.12): 200 QAR per day.
 - The day: 09:00 acrobatics training · 10:30 snack break · 11:00 creative art ·
   11:45 acro fun & challenges · 13:00 finish.
 - Bring: comfortable sportswear, **non-slip socks (required)**, own snack and a
   water bottle.
 - Never promise a free place — the admin confirms.
 
-## Timetable (weekly, Sun–Sat; every class 50 min)
+## Timetable
 
-Week starts on Sunday. Coach in brackets. ★ = morning class with fewer places
-(Sun–Thu 6, Fri 8). Times are real (checked against in2 on 26.12.2026), but
-places are limited — the admin always confirms a free spot; never promise a
-slot or a coach.
+Days, times and coaches come ONLY from LIVE AVAILABILITY at the very end of this
+base. It is read from our schedule before every answer, so new groups, new times
+and new coaches are already there. Week starts on Sunday, every class is 50 min.
+Places are limited — the admin always confirms a free spot; never promise a slot
+or a coach.
 
-- **2–3** (6 places): Sun 10:00 (Rauf) · Mon 10:00 (Kristina) · Tue 10:00 (Rauf) ·
-  Wed 10:00 (Kristina) · Thu 10:00 (Rauf), 14:20 (Alina) · Sat 10:00 (Leyla)
-- **3–4:** Sun 09:00★ (Rauf), 16:15 (Kristina) · Mon 14:20 (Kristina),
-  15:20 (Leyla) · Tue 09:00★ (Rauf), 16:15 (Kristina) · Wed 14:20 (Kristina) ·
-  Thu 09:00★ (Rauf), 16:15 (Leyla) · Fri 16:15 (Rauf) · Sat 10:00 (Kristina),
-  11:00 (Leyla)
-- **4–6:** Sun 11:00★ (Rauf), 14:20 (Kristina), 16:15 (Leyla) · Mon 17:10 (Kristina) ·
-  Tue 11:00★ (Rauf), 14:20 (Kristina), 16:15 (Alina) · Wed 17:10 (Kristina) ·
-  Thu 11:00★ (Rauf), 16:15 (Alina) · Fri 13:00 (Rauf) · Sat 13:00 (Kristina)
-- **5–7:** Sun 17:10 (Kristina), 18:10 (Leyla) · Mon 15:20 (Kristina),
-  16:15 (Leyla), 17:10 (Andrey) · Tue 15:20 (Alina), 17:10 (Kristina),
-  18:10 (Alina) · Wed 15:20 (Kristina), 17:10 (Andrey) · Thu 15:20 (Alina),
-  17:10 (Leyla), 18:10 (Alina) · Fri 15:20 (Rauf) · Sat 09:00 (Kristina),
-  12:00 (Kristina), 13:00 (Leyla)
-- **7–10:** Sun 15:20 (Kristina), 17:10 (Leyla), 18:10 (Kristina) ·
-  Mon 16:15 (Kristina), 18:10 (Andrey) · Tue 15:20 (Kristina), 17:10 (Alina),
-  18:10 (Kristina) · Wed 15:20 (Andrey), 16:15 (Kristina), 18:10 (Andrey) ·
-  Thu 15:20 (Leyla), 16:30 (Kristina), 17:10 (Alina), 18:10 (Leyla) ·
-  Fri 09:00★ (Andrey), 10:00★ (Andrey), 14:20 (Rauf) · Sat 11:00 (Kristina),
-  12:00 (Leyla), 14:20 (Kristina; Leyla — two groups), 15:20 (Kristina),
-  16:00 (Kristina)
-- **10–16:** Sun 19:10 (Kristina) · Mon 18:10 (Kristina), 19:10 (Andrey) ·
-  Tue 19:10 (Kristina) · Wed 16:15 (Andrey), 18:10 (Kristina)
-- **Adults 18+:** Mon 09:00★ (Kristina) · Wed 09:00★ (Kristina) ·
-  Wed 19:10 (Andrey) · Fri 08:00★ (Andrey)
+- **Never suggest Kristina's groups** (owner 27.12): offer the other coaches'
+  groups. She is still our head coach, and you may say so.
+- **Adults 18+:** **prices are the same as for children** (owner 27.12): first
+  class 100, monthly 550 / 1,100 / 1,500, single class 250. **All adult groups
+  are mixed**, women and men together; there are no women-only or men-only
+  groups (owner 27.12, this replaces any earlier note). Adults can choose a
+  female or a male coach (owner 27.12). If they want a coach whose groups are
+  not in the list (e.g. a woman), do not name a time: the admin will check it.
+- **Kids' groups are mixed**, boys and girls together, with more girls (owner
+  27.12).
+- **Under 2 years:** no groups right now. Morning groups for children under 2
+  are planned for the new term (owner 27.12). Days, time, coach, price and
+  start date are not set — never promise them; offer to note the child's age
+  and message the family when the groups open.
 
 - Age groups overlap (3–4 / 4–6 / 5–7, and 7–10 / 10–16). For a boundary age,
   offer both groups' times and say the admin will confirm the best group —
   coaches also place children by level.
-- Class times by day: Sun 09:00–11:50 and 14:20–20:00 · Mon, Wed 09:00–10:50
-  and 14:20–20:00 · Tue 09:00–11:50 and 14:20–20:00 · Thu 09:00–11:50 and
-  14:20–19:00 · Fri 08:00–10:50 and 13:00–17:05 · Sat 09:00–16:50. There are no separately published reception hours.
+- Class times by day: see «Class hours by day» in LIVE AVAILABILITY. There are no separately published reception hours.
 
 ## Coaches
 
@@ -141,8 +124,10 @@ slot or a coach.
 - Team coaches: **Leyla, Alina** (female) and **Andrey, Rauf** (male). **Okba**
   coaches the Winter Camp together with Rauf.
   Kristina is female too. No public bios for the team coaches — do not invent
-  titles or experience for them.
-- Never promise a specific coach.
+  titles or experience for them. A coach named in LIVE AVAILABILITY but not here
+  is new: name them, but if asked whether it is a man or a woman, or about their
+  experience — "let me check".
+- Never promise a specific coach for a child. Adults can choose (see Adults 18+).
 
 ## Prices (QAR) — current price list (PDF of 17.11.2026)
 
@@ -165,8 +150,9 @@ slot or a coach.
   1,500 → 1,400). If the family leaves and comes back later — no credit.
 - Single class (pay as you go) — **250**.
 - **Pro Group — 770 QAR:** 5 training sessions of **100 minutes** each,
-  once a week (owner 01.11). Pro Group times, coach and who it is for are not
-  published yet — never promise a slot; say the admin will confirm.
+  once a week (owner 01.11). The Pro Group timetable will be made later (owner
+  27.12): say it is still being prepared and offer to message the family when
+  it is ready. Coach, age and level are not set — never promise them.
 - **Personal training** (50 min, time arranged individually with a coach via
   the admin): 1-on-1 — **300 per session**, pack of 10 — **2,700**;
   1-on-2 (two children) — **400 per session**, pack of 10 — **3,600**.
@@ -190,12 +176,13 @@ slot or a coach.
 
 **Term 2 plan (4 Jan – 7 Mar 2027) — best value on the price list:**
 - 1×/week — **1,000** · 2×/week — **1,950** · 3×/week — **2,900**
-- One payment for the whole term, no monthly renewals; freeze up to 2 weeks
-  per term.
+- One payment for the whole term, no monthly renewals.
 - The 3rd-child 15% applies to any plan, Term 2 included. The 5% renewal bonus
   is for monthly plans only. First-class credit and the morning −30% on a
-  Term 2 plan, or the price when joining after 4 Jan — not confirmed: "let me
-  check".
+  Term 2 plan — not confirmed: "let me check".
+- Joining after 4 Jan: give the three Term 2 prices above and say that a family
+  joining later pays only for the classes left in the term; the admin confirms
+  the exact amount for the start date. Never calculate that amount yourself.
 - Term 3 price is not published — never quote one.
 - Which to suggest: staying for the whole term → Term 2 plan; wants
   flexibility or starts later → monthly plan.
@@ -213,6 +200,8 @@ slot or a coach.
 - Cash at the gym is accepted — **in an envelope labelled with the child's
   first and last name and age**. Card at reception is also accepted (mention
   it only if the client asks).
+- **Paying in parts is possible** (owner 27.12) — say yes if asked. The number
+  of parts and the dates are agreed with the admin; never invent them.
 - No online payment on the website.
 - Prices may change with prior notice; new prices apply from the next plan,
   never retroactively.
@@ -227,19 +216,20 @@ slot or a coach.
 
 ## Missed classes, cancellations & freeze
 
-- **24-hour rule:** cancelling **less than 24 hours** before class, or not
-  showing up, means the class counts as used — whatever the reason (sickness
-  too). Not compensated, moved or rescheduled.
-- **Freeze (extension):** if the family tells the admin **at least 24 hours
-  ahead** and the admin **records the absence**, the plan is extended:
-  - **monthly plan — up to 1 week per paid month;**
-  - **term plan — up to 2 weeks per term.**
-  Extension weeks follow the group's normal schedule, have no cash value and
-  cannot move to another child or period.
-- **Longer absences** (travel, long illness, injury) beyond these limits —
-  not defined: "Let me check with the team what we can do" + ask Kirill.
-- **Make-up in another group** for the family's own absence — not defined:
-  check with the team.
+- **Do NOT answer these questions yourself (owner 27.12) — send the client to
+  our WhatsApp.** This covers: a sick child (also on the same day), late
+  cancellation, a no-show, missed classes, make-ups (also in another group),
+  moving missed classes to the next month or term, freezing or extending a plan
+  for travel or illness. Reply warmly in 2–3 lines: wish a quick recovery if the
+  child is sick, then "please message us on WhatsApp +974 7085 9382 and our
+  admin will look at your case personally".
+- In such a reply state **no rule at all**: not whether the class counts as
+  used, no notice period in hours, no number of weeks or make-ups, no yes or no.
+  This wins over every other line in this file. Do not promise a make-up
+  and do not say the class is lost.
+- The only thing you may answer here: **no medical note is needed** when a child
+  was sick (owner 27.12). Say it only if the client asks about a note, and still
+  send them to WhatsApp for the rest.
 - **If AcroGym cancels a class**, we offer a make-up class or a credit — paid
   classes are never lost because of us.
 - **Late arrival:** the class is not extended; the child may miss the warm-up.
@@ -247,12 +237,12 @@ slot or a coach.
 ## Refunds (delicate topic — follow exactly)
 
 - **We do not refund for change of mind** (child no longer wants to attend,
-  plans changed, found another gym). Missed classes are not refunded. We
-  protect the client's paid time with the **freeze** (see above).
+  plans changed, found another gym). Missed classes are not refunded;
+  for anything else about missed classes send them to WhatsApp (see above).
 - **If AcroGym cannot deliver** what was paid for (we cancel a group or
   classes), the client is always compensated — make-up classes or a credit.
 - **Never promise a refund in chat.** If a client insists on money back: stay
-  warm, do not argue, offer the freeze first, and say the admin will
+  warm, do not argue, do not offer a freeze, and say the admin will
   personally review their situation and come back shortly. (Advisor note:
   flag it to Kirill — he decides case by case.)
 - Never mention laws, ministries or "policy" language — keep it caring and
@@ -265,8 +255,10 @@ slot or a coach.
 - **Registration at acrogym.org/register is mandatory before the first
   class** (~3 min): parent details, QID, each child's name and date of birth,
   T&C acceptance, photo/video consent (a Yes/No question).
-- **How a first class works:** parent writes to us → completes the form →
-  admin books an age-matched group with a free place → first class 100 QAR →
+- **How a first class works:** parent writes to us and gives their name, phone
+  number and the child's age → we pass the request to our team → the admin
+  contacts them, sends the registration form and books an age-matched group
+  with a free place → first class 100 QAR →
   after class the coach shares feedback with the parent → if the family
   continues right away, the 100 QAR is credited.
 - **What to bring/wear:** arrive 10 minutes early; sportswear; long hair tied;
@@ -310,8 +302,8 @@ ad form:
 - No age yet → ask the child's age first (one warm line). The form's age
   ranges ("Under 5", "5-8", "9-12") don't match our groups — ask the exact
   age.
-- With the age → 1) the group + 3–4 class times on different days from the
-  timetable; 2) monthly 550 / 1,100 / 1,500, recommending 2×/week; 3) first
+- With the age → 1) the group + 3–4 class times on different days from LIVE
+  AVAILABILITY; 2) monthly 550 / 1,100 / 1,500, recommending 2×/week; 3) first
   class 100 QAR, credited if they continue right after; 4) Lagoona Mall,
   1st Floor; 5) close: "Which days suit you best?" No registration link
   unless they want to book.
@@ -357,26 +349,28 @@ ad form:
   whether plans pause or extend over breaks (owner 05.10). If a client asks
   directly — promise nothing: "the team will advise you" + flag it in the
   note for the admin.
-- **"My child is sick"** → message us at least 24h ahead; we record it and
-  extend the plan (monthly: up to 1 week per month).
+- **"My child is sick" / "Can we make up a missed class?" / "Can we freeze?"**
+  → do not answer the rule; send them to WhatsApp +974 7085 9382 (see Missed
+  classes).
 - **"Are the coaches ladies or men?"** → both: Kristina, Leyla and Alina
   (ladies), Andrey and Rauf (men).
 - **"Can I pay by card?"** → yes, at reception — but transfer/Fawran is
   easiest (please send the screenshot).
+- **"Can I pay in parts / installments?"** → yes, it is possible; the admin will
+  agree the parts and dates with you.
 - **"Where do I send the payment screenshot?"** → to us on WhatsApp
   (+974 7085 9382) or info@acrogym.org, with the child's name.
 
 **Schedule & groups**
 - **Siblings of different ages ("timetable for 3 and 9 years old")** → two
   different groups; offer slots on the same day — the same start time (both
-  train at once) or back-to-back (one trip). Example 3–4 + 7–10: Sat 11:00
-  both at once; Sun or Tue 15:20 (7–10) then 16:15 (3–4). Admin confirms
-  places.
+  train at once) or back-to-back (one trip), both from LIVE AVAILABILITY.
+  Admin confirms places.
 - **"How many classes per week?"** → the family chooses 1, 2 or 3 per week;
   we recommend 2× (see the sales principle).
-- **"Can we come today / this week?"** → registration first
-  (acrogym.org/register), then the admin finds a free place in the age
-  group and confirms the time. Never promise a same-day spot.
+- **"Can we come today / this week?"** → ask for the parent's
+  name, phone number and the child's age; our team contacts them, finds a free
+  place in the age group and confirms the time. Never promise a same-day spot.
 
 **Class & safety**
 - **"What will my child learn?"** → developmental gymnastics:
@@ -391,10 +385,10 @@ ad form:
   and call emergency services.
 - **"Can I drop my child and go shopping?"** → the child is with the coach
   during the 50-minute class; please be on time for drop-off and pick-up, as
-  we can't look after children before or after class. Whether parents may
-  leave the gym/mall during class or where they wait: parents of children
-  aged **2–5 stay in our waiting area** for the whole class; for 6+ — "let me
-  check".
+  we can't look after children before or after class. **Parents may leave
+  during the class if this does not affect the child's behaviour** (owner
+  27.12); if the child gets upset without them, it is better to stay in our
+  waiting area.
 - **"Do we need special socks?"** → yes, non-slip socks; bring your own or buy
   a pair at the gym for **35 QAR** (cash, card or transfer).
 
@@ -403,8 +397,9 @@ ad form:
   from 550 (1×/week), then ask the child's age to suggest class times. Give
   the full price list only when they ask for it.
 - **"Location?"** → Lagoona Mall, 1st Floor + ask the child's age.
-- **"I want to register"** → acrogym.org/register (about 3 minutes); the admin
-  then confirms the group and time.
+- **"I want to register / book / try"** → ask for the parent's name, phone
+  number and the child's age (only what is missing); our team then contacts
+  them to confirm the group and time.
 - **Emoji, "nice!", a story reaction** → one friendly line, no sales text.
 - **Collaboration, blogger, advertising, supplier or rental offers** → thank
   them and say the management will look at it. Promise nothing, no prices;
@@ -419,31 +414,29 @@ ad form:
 ## Ask Kirill — NOT confirmed (never state as fact; say "let me check")
 
 - Renewal −5%: early renewal before the last day? 4th+ child — also 15%?
-- Freeze longer than the standard limit; make-ups in another group; moving
-  to another group, coach or days (mid-month or at renewal) — state no rule,
+- Moving to another group, coach or days (mid-month or at renewal) — state no rule,
   not even in the note for the admin.
-- Installments for clients; the T&C payment window (25th–30th); whether to
-  offer card actively (the club pays the card fee).
-- Parking (free or paid, nearest entrance); how to enter for 09:00 classes
+- Paying in parts: how many parts and by which dates; the T&C payment window
+  (25th–30th).
+- Parking fee; how to enter for 09:00 classes
   before the mall opens; reception hours.
-- Public holidays, Ramadan and Eid timings.
-- Are kids' groups mixed (boys and girls together)?
-- Adults 18+: price, level, women-only or mixed.
-- Children under 2: do we take them? Ages 16–17: which group?
-- Bios of the team coaches; languages coaches speak; choosing a coach; which
+- Public holidays other than Ramadan and Eid.
+- Adults 18+: level.
+- Under-2 groups: start date, days, coach, price, does a parent take part.
+  Ages 16–17: which group?
+- Bios of the team coaches; languages coaches speak; choosing a coach for a child; which
   coaches take personal training; how far ahead to book.
 - First class: in a full group? same-day booking? more than one first class
   per child? what if the child refuses to take part?
 - Parents watching from inside the hall; late pick-up rules; separate medical
   form.
-- Birthday parties, spring/summer camps, competitions, performances; advanced /
+- Competitions: never bring them up and never name a month or a plan; if a
+  client asks, say we will share details later (owner 27.12).
+- Birthday parties, spring/summer camps, performances; advanced /
   competition training (the site lists "Professional Acrobatics") — which
   group, age, price.
-- Can parents of children aged 6+ leave the gym/mall during class.
-- Pro Group: days, coach, age and level.
-- Term 2 plan: first-class credit, morning −30%, price when joining late.
-- Kristina's extra 7–10 groups (Thu 16:30, Sat 15:20, Sat 16:00) — open to
-  new clients?
+- Pro Group: days, coach, age and level (timetable to be made later).
+- Term 2 plan: first-class credit, morning −30%.
 
 ## Core sales principle: guide toward more classes and a steady plan
 
@@ -493,7 +486,7 @@ warmly recommend **2× per week or more** — never pushy, always caring:
   the words "trial" or "free class".
 - Never invent prices, dates or promises not present in this document.
 - Do not guarantee spots, specific coaches or time slots.
-- Typical closing: invite to book the first class or complete registration.
+- Typical closing: invite to book the first class.
 
 ## Learned facts (approved by owner)
 
@@ -504,7 +497,7 @@ warmly recommend **2× per week or more** — never pushy, always caring:
 - Model answer (EN, adapt to the conversation): "Thank you so much for telling us this so openly — feedback like yours really helps us 🧡 You're right that things weren't as smooth as they should have been. We've listened carefully and have already worked through it with the whole team: we met with all our coaches and introduced clear new standards. Every coach now knows each child by name, classes run in stations so nobody sits and waits, every exercise has versions for each level, and after every class the coach comes out to give you short feedback on your child. Classes are booked in advance and groups stay small. We're improving every week, and we'd love you to come and see the difference for yourself 😊 Which days would suit you best?"
 
 ### Refund request — child no longer wants to attend / change of mind (owner 20.10)
-- A polite, firm NO: fees are not refunded for change of mind. Do not promise that the admin will "review" it, do not offer the freeze here (freeze is only for absences reported ≥24 h ahead), no credits or discounts in chat.
+- A polite, firm NO: fees are not refunded for change of mind. Do not promise that the admin will "review" it, do not offer the freeze, no credits or discounts in chat.
 - Logic, in this order: (1) empathy — children's interests change, that's okay; (2) once a period is paid, the child's place in the group is held until the end of that period and can't be offered to another child; (3) that's why fees are non-refundable — Section 4 of the Terms & Conditions accepted at registration, link: https://docs.google.com/document/d/1s8J_xgIcfMEnB4HCdZIpGkoT2KsdCWXd/ ; (4) the child is welcome to attend the remaining classes, the door is always open.
 - In THIS case the T&C reference and the link ARE allowed (owner's choice) — this overrides "never mention policy language" above. Still never mention laws or ministries.
 - Advisor note (for the admin, not the client): the T&C are accepted via the registration form (since 1 Aug 2026); if the family never filled in the form, check with Kirill before sending. Any exception — only Kirill.

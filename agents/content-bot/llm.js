@@ -48,7 +48,8 @@ function cliModel(/* model */) {
   return FORCE_MODEL;
 }
 
-async function generateTextSub({ system, user, images = null, model }) {
+// lean (27.12): без коннекторов, инструментов и CLAUDE.md — быстрее на ~5 с и втрое меньше контекста. Только для чистого текста.
+async function generateTextSub({ system, user, images = null, model, lean = false }) {
   let prompt = (system ? `${system}\n\n` : '') + (user || '');
   const tmp = [];
   let dir = null;
@@ -69,6 +70,8 @@ async function generateTextSub({ system, user, images = null, model }) {
     model: cliModel(model),
     maxTurns: hasImg ? 8 : 4,
     timeoutMs: hasImg ? 180000 : 120000,
+    extraArgs: lean ? ['--tools', hasImg ? 'Read' : '', '--strict-mcp-config', '--setting-sources', '', '--no-session-persistence',
+      '--system-prompt', 'Follow the user prompt exactly.'] : [],
   });
   if (dir) { try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* ignore */ } }
   if (!run.ok) throw new Error(`llm(subscription): ${run.error}`);

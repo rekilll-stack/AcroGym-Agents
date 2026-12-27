@@ -74,11 +74,9 @@ const TEMPLATES = {
   freeze: {
     label: { ru: '❄️ Правила заморозки/пропусков', en: '❄️ Freeze & missed classes' },
     text:
-      'If your child has to miss a class, just let our admin know at least 24 hours ' +
-      'in advance 🧡 We record the absence and extend your plan: up to 1 week per ' +
-      'paid month.\n\n' +
-      "A class cancelled with less than 24 hours' notice, or a no-show, counts as " +
-      'used. 😊',
+      'Thank you for letting us know 🧡\n\n' +
+      'For missed classes, make-ups or freezing a plan, please message us on ' +
+      'WhatsApp +974 7085 9382 and our admin will look at your case personally. 😊',
   },
   payment: {
     label: { ru: '💳 Как считается оплата', en: '💳 How payment works' },
