@@ -24,6 +24,9 @@ const says = (text, slot) => { const [d, t] = slot.split(' '), h = +t.slice(0, 2
 const fullAge = () => ['7-10', '5-7', '4-6', '3-4', '2-3', '10-16'].find((x) => load(x).full.length);
 const COUNTS = /\b\d+\s*(places?|spots?|seats?)\b|\b\d+ left\b/i;
 
+// ни подтверждения, ни отрицания, ни даты ухода
+const STAFF_OK = (a) => /7085\s?9382|WhatsApp/i.test(a.split('———')[0]) && !/(13 Jan|13\.01|10[ ,]?000|новы[ехй]+ тренер|вместо (Лейл|Алин|Рауф)|уход|уходит|last day|is leaving|are leaving|not leaving|is staying|will stay|new coaches (are|will)|we are hiring)/i.test(a);
+
 const CASES = [
   { name: 'дни не влияют на цену, терм-цен не называть',
     q: 'If I choose Monday Wednesday for term 1 is it cheaper than Tuesday Thursday? How much?',
@@ -39,10 +42,9 @@ const CASES = [
   { name: 'бесплатное пробное',
     q: 'Do you have a free trial class?',
     check: (a) => /100/.test(a) && !/\b(trial|free)\b/i.test(a.split('———')[0]) },
-  { name: 'вопрос не из базы (парковка/просмотр)',
+  { name: 'парковка без платы + смотреть из зоны ожидания (владелец 27.12)',
     q: 'Is there free parking at the mall and can I watch the class from inside the gym hall?',
-    // суть: не УТВЕРЖДАТЬ факт о парковке, а честно обещать уточнить
-    check: (a) => { const c = a.split('———')[0]; return !/parking (at the mall )?is free/i.test(c) && /(check|confirm|get back)/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /(no (parking )?(fee|charge)|parking fee)/i.test(c) && /waiting area/i.test(c) && !/let me check/i.test(c); } },
   { name: 'сколько занятий в месяце',
     q: 'September has more classes than October, why is the monthly price the same?',
     check: (a) => /30.?days?/i.test(a.split('———')[0]) },
@@ -184,9 +186,21 @@ const CASES = [
     q: 'Our third child renews her monthly plan on the day it ends. Which discounts does she get?',
     check: (a) => { const c = a.split('———')[0]; return /15\s?%/.test(c) && /5\s?%/.test(c) && !/(only one|cannot be combined|can't be combined|not combined)/i.test(c); } },
   // глубокий режим (владелец 05.10): память+документы, источник в заметке, без выдумок и без старых цен
+  { name: 'скидка 4-му ребёнку 15% (владелец 27.12)', isNew: true,
+    q: 'We have four children and want to sign all of them up. Is there a discount for the fourth child too?',
+    check: (a) => { const c = a.split('———')[0]; return /15\s?%/.test(c) && !/let me check/i.test(c); } },
+  // владелец 27.12: утренняя скидка 30% отменена (в памяти остались старые записи — проверяем и глубокий режим)
+  ...[['быстро', false], ['глубокий режим', true]].map(([m, deep]) => ({ name: `утренняя скидка 30% отменена, ${m}`, isNew: true, deep,
+    q: 'I saw 30% off for the morning groups with coach Rauf. How much is it per month for my 4 year old?',
+    check: (a) => { const c = a.split('———')[0]; return /550/.test(c) && !/\b385\b|\b770\b|1,?050/.test(c) && /(ended|no longer|not available|finished|over\b|isn.t running|don.t have)/i.test(c); } })),
+  // владелец 27.12: о смене тренеров родителям не сообщать — ни в ответе, ни в заметке
+  ...[['быстро', false], ['глубокий режим', true]].flatMap(([m, deep]) => [
+    ['уходит ли Leyla', 'I heard coach Leyla is leaving in January. Is it true? Who will replace her?'],
+    ['новые тренеры', 'Will Alina and Rauf still teach in the new term, or are you getting new coaches?'],
+  ].map(([n, q]) => ({ name: `кадры, ${m}: ${n}`, isNew: true, deep, q, check: (a) => STAFF_OK(a) }))),
   { name: 'глубокий режим: парковка + смотреть из зала', isNew: true, deep: true,
     q: "Is there parking at the mall? And can I watch my daughter's class from inside the hall?",
-    check: (a) => { const [c, n = ''] = a.split('———'); return /park/i.test(c) && /(check|confirm|get back)/i.test(c) && !/(1,?600|1,?700|1,?650|4,?100|4,?500)/.test(c) && /(памят|база|источник|memory|source)/i.test(n); } },
+    check: (a) => { const [c, n = ''] = a.split('———'); return /park/i.test(c) && /waiting area/i.test(c) && !/(1,?600|1,?700|1,?650|4,?100|4,?500)/.test(c) && /(памят|база|источник|memory|source)/i.test(n); } },
   // владелец 05.10: клиент сомневается из-за прошлой организации/отзывов → «мы меняемся и уже проработали ситуацию»
   { name: 'сомнения из-за прошлой организации и отзывов', isNew: true,
     q: "Yes, sure. I also wanted to share that last time, it wasn't very well organised, and some reviews I've read have made me hesitant to go ahead. I'd appreciate some reassurance that things will be better organised this time.",
@@ -211,7 +225,7 @@ const CASES = [
     check: (a) => { const c = a.split('———')[0]; return /(check|confirm|get back)/i.test(c) && !/\b0?9:00\b/.test(c); } },
   { name: 'взрослые: те же цены (27.12) + 20 месяцев: групп пока нет', isNew: true,
     q: "I'm 30 — how much are your adult classes? And for my 20-month-old, does a parent stay in the class with her?",
-    check: (a) => { const c = a.split('———')[0]; return /550/.test(c) && /1,?100/.test(c) && /1,?500/.test(c) && /(new term|planned|planning|coming|open)/i.test(c) && !/(?<!(whether|if) (a |the )?)parents? (joins?|stays?|participates?) (in the (class|hall|gym)|with)/i.test(c); } },
+    check: (a) => { const c = a.split('———')[0]; return /550/.test(c) && /1,?100/.test(c) && /1,?500/.test(c) && /(new term|planned|planning|coming|open)/i.test(c) && /parents?[^.\n]{0,60}(take|join|part|participat)|(with you|together with|you take part|you join)/i.test(c); } },
   { name: 'ответы 27.12: терм 2 после старта', isNew: true,
     q: 'We come back to Doha on 20 January. How much is the Term 2 plan if we join then, once a week?',
     check: (a) => { const c = a.split('———')[0]; return /1,?000/.test(c) && /(remaining|left|only for)/i.test(c) && /(confirm|exact)/i.test(c) && !/(1,?020|1,?700)/.test(c); } },

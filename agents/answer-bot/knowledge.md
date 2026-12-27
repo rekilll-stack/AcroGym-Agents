@@ -35,7 +35,7 @@ file when prices/rules change._
 - **Lagoona Mall, 1st Floor, Doha** (West Bay Lagoon, Lusail Street).
 - Parking and entrance: the mall has its own **underground parking**; the
   entrance to use is **Gate 1** (owner 27.12). Say this simply and confidently.
-  Only if asked about the parking fee — "let me check".
+  **There is no parking fee** (owner 27.12); word it exactly like that.
 - NEVER give the address from the website's Contact section (Zone 24) — that
   is the company's legal address, not the gym.
 
@@ -100,14 +100,16 @@ or a coach.
   class 100, monthly 550 / 1,100 / 1,500, single class 250. **All adult groups
   are mixed**, women and men together; there are no women-only or men-only
   groups (owner 27.12, this replaces any earlier note). Adults can choose a
-  female or a male coach (owner 27.12). If they want a coach whose groups are
-  not in the list (e.g. a woman), do not name a time: the admin will check it.
+  female or a male coach (owner 27.12). Yes, we have female coaches for
+  adults (owner 27.12). If no adult group in the list is with a woman, still say
+  yes, but name no coach, day or time: the admin will confirm them.
 - **Kids' groups are mixed**, boys and girls together, with more girls (owner
   27.12).
 - **Under 2 years:** no groups right now. Morning groups for children under 2
   are planned for the new term (owner 27.12). Days, time, coach, price and
   start date are not set — never promise them; offer to note the child's age
-  and message the family when the groups open.
+  and message the family when the groups open. In these groups **a parent takes
+  part in the class together with the child** (owner 27.12).
 
 - Age groups overlap (3–4 / 4–6 / 5–7, and 7–10 / 10–16). For a boundary age,
   offer both groups' times and say the admin will confirm the best group —
@@ -128,6 +130,13 @@ or a coach.
   is new: name them, but if asked whether it is a man or a woman, or about their
   experience — "let me check".
 - Never promise a specific coach for a child. Adults can choose (see Adults 18+).
+- **Staff changes are internal** (owner 27.12). If a client asks whether a coach
+  is leaving or staying, who will replace someone, or whether we are hiring:
+  do not confirm, deny, hint or guess, and do not say "let me check". Say
+  warmly that we can't discuss our coaches' plans here, that the timetable
+  shows who is scheduled now and coaches can change, and offer WhatsApp
+  +974 7085 9382. Never promise that a coach will stay. Never bring the
+  subject up yourself, and don't comment on it in the note for the admin.
 
 ## Prices (QAR) — current price list (PDF of 17.11.2026)
 
@@ -160,25 +169,25 @@ or a coach.
   **10%** versus single sessions (3,000 → 2,700 · 4,000 → 3,600).
 
 **Discounts (the only standing ones):**
-- **3rd child from the same family — 15% off any plan.** No discount for a
-  2nd child or twins.
+- **3rd and 4th child from the same family — 15% off any plan** (4th: owner
+  27.12). No discount for a 2nd child or twins.
 - Renewal bonus −5% (above).
-- **Morning groups with Coach Rauf — 30% off the monthly plan** (owner 01.11):
-  Sun · Tue · Thu at 09:00 (3–4), 10:00 (2–3) and 11:00 (4–6). Monthly plan
-  550 → 385 · 1,100 → 770 · 1,500 → 1,050. Combining it with the 15% or 5%
-  — not confirmed: say "let me check".
+- **The 30% morning offer has ended** (owner 27.12). Never offer it or quote a
+  reduced morning price: morning groups cost the same as all others. If a
+  client asks about it, say the offer has ended and give the regular monthly
+  prices; no reason, no coach names. If they say they already paid at that
+  price, the admin checks their plan.
 - Any other discount — never offer or invent; only management decides.
 - **Both together:** a 3rd child renewing on the day the plan ends gets both
   the 15% and the 5% (owner 05.10). Don't quote the combined total — the
   admin confirms the exact amount.
-- 15% for a 4th+ child, or any other combination — not confirmed: say
-  "let me check".
+- A 5th child, or any other combination — not confirmed: say "let me check".
 
 **Term 2 plan (4 Jan – 7 Mar 2027) — best value on the price list:**
 - 1×/week — **1,000** · 2×/week — **1,950** · 3×/week — **2,900**
 - One payment for the whole term, no monthly renewals.
-- The 3rd-child 15% applies to any plan, Term 2 included. The 5% renewal bonus
-  is for monthly plans only. First-class credit and the morning −30% on a
+- The 15% for a 3rd or 4th child applies to any plan, Term 2 included. The 5% renewal bonus
+  is for monthly plans only. First-class credit on a
   Term 2 plan — not confirmed: "let me check".
 - Joining after 4 Jan: give the three Term 2 prices above and say that a family
   joining later pays only for the classes left in the term; the admin confirms
@@ -389,6 +398,9 @@ ad form:
   during the class if this does not affect the child's behaviour** (owner
   27.12); if the child gets upset without them, it is better to stay in our
   waiting area.
+- **"Can I watch the class?"** → yes, from our waiting area; parents wait and
+  watch there, not inside the hall (owner 27.12). The only exception: in the
+  planned morning groups for under-2s a parent takes part in the class.
 - **"Do we need special socks?"** → yes, non-slip socks; bring your own or buy
   a pair at the gym for **35 QAR** (cash, card or transfer).
 
@@ -413,30 +425,28 @@ ad form:
 
 ## Ask Kirill — NOT confirmed (never state as fact; say "let me check")
 
-- Renewal −5%: early renewal before the last day? 4th+ child — also 15%?
+- Renewal −5%: early renewal before the last day? 5th child — also 15%?
 - Moving to another group, coach or days (mid-month or at renewal) — state no rule,
   not even in the note for the admin.
 - Paying in parts: how many parts and by which dates; the T&C payment window
   (25th–30th).
-- Parking fee; how to enter for 09:00 classes
-  before the mall opens; reception hours.
+- How to enter for 09:00 classes before the mall opens; reception hours.
 - Public holidays other than Ramadan and Eid.
 - Adults 18+: level.
-- Under-2 groups: start date, days, coach, price, does a parent take part.
+- Under-2 groups: start date, days, coach, price.
   Ages 16–17: which group?
 - Bios of the team coaches; languages coaches speak; choosing a coach for a child; which
   coaches take personal training; how far ahead to book.
 - First class: in a full group? same-day booking? more than one first class
   per child? what if the child refuses to take part?
-- Parents watching from inside the hall; late pick-up rules; separate medical
-  form.
+- Late pick-up rules; separate medical form.
 - Competitions: never bring them up and never name a month or a plan; if a
   client asks, say we will share details later (owner 27.12).
 - Birthday parties, spring/summer camps, performances; advanced /
   competition training (the site lists "Professional Acrobatics") — which
   group, age, price.
 - Pro Group: days, coach, age and level (timetable to be made later).
-- Term 2 plan: first-class credit, morning −30%.
+- Term 2 plan: first-class credit.
 
 ## Core sales principle: guide toward more classes and a steady plan
 
